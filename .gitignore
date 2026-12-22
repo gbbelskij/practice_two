@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.mp4
+logs/*/console.log
+# в репозитории остаются только чекпоинты, на которых измерен SR
+logs/*/model_*.pt
+!logs/*/model_500.pt

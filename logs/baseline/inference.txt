@@ -1,0 +1,66 @@
+C:\Users\Gleb\AppData\Local\Temp\claude\s\970448987530\scratchpad\venv\lib\site-packages\jax\_src\interpreters\xla.py:119: RuntimeWarning: overflow encountered in cast
+  return np.asarray(x, dtypes.canonicalize_dtype(x.dtype))
+Загрузка чекпоинта: logs/baseline/model_1000.pt
+obs_shape: 66
+JITing reset and step
+Done JITing reset and step
+cfg={'algorithm': {'class_name': 'PPO', 'clip_param': 0.2, 'desired_kl': 0.01, 'entropy_coef': 0.01, 'gamma': 0.97, 'lam': 0.95, 'learning_rate': 0.001, 'max_grad_norm': 1.0, 'num_learning_epochs': 4, 'num_mini_batches': 8, 'schedule': 'adaptive', 'use_clipped_value_loss': True, 'value_loss_coef': 1.0}, 'checkpoint': -1, 'empirical_normalization': True, 'experiment_name': 'test', 'load_run': '-1', 'max_iterations': 100000, 'num_steps_per_env': 40, 'policy': {'activation': 'elu', 'actor_hidden_dims': [512, 256, 128], 'class_name': 'ActorCritic', 'critic_hidden_dims': [512, 256, 128], 'init_noise_std': 1.0}, 'resume': False, 'resume_path': None, 'run_name': '', 'runner_class_name': 'OnPolicyRunner', 'save_interval': 50, 'seed': 1}
+cfg={'algorithm': {'class_name': 'PPO', 'clip_param': 0.2, 'desired_kl': 0.01, 'entropy_coef': 0.01, 'gamma': 0.97, 'lam': 0.95, 'learning_rate': 0.001, 'max_grad_norm': 1.0, 'num_learning_epochs': 4, 'num_mini_batches': 8, 'schedule': 'adaptive', 'use_clipped_value_loss': True, 'value_loss_coef': 1.0}, 'checkpoint': -1, 'empirical_normalization': True, 'experiment_name': 'test', 'load_run': '-1', 'max_iterations': 100000, 'num_steps_per_env': 40, 'resume': False, 'resume_path': None, 'run_name': '', 'runner_class_name': 'OnPolicyRunner', 'save_interval': 50, 'seed': 1, 'actor': {'class_name': 'rsl_rl.models.mlp_model.MLPModel', 'hidden_dims': [512, 256, 128], 'activation': 'elu', 'distribution_cfg': {'class_name': 'rsl_rl.modules.distribution.GaussianDistribution', 'init_std': 1.0}}, 'critic': {'class_name': 'rsl_rl.models.mlp_model.MLPModel', 'hidden_dims': [512, 256, 128], 'activation': 'elu'}, 'obs_groups': {'actor': ['state'], 'critic': ['state']}}
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['state']
+	 critic :  ['state']
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=66, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=8, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=66, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+Среда:    PandaPickCube
+Эпизодов: 10
+
+  Эпизод 1/10: reward = 403.10, захват: ✘, успех: ✘ (расстояние до цели = 0.231 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s]  1%|▏         | 1/76 [00:00<00:21,  3.57it/s] 47%|████▋     | 36/76 [00:00<00:00, 118.57it/s] 95%|█████████▍| 72/76 [00:00<00:00, 193.65it/s]100%|██████████| 76/76 [00:00<00:00, 151.00it/s]
+  Эпизод 2/10: reward = 359.22, захват: ✘, успех: ✘ (расстояние до цели = 0.534 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 43%|████▎     | 33/76 [00:00<00:00, 323.97it/s] 91%|█████████ | 69/76 [00:00<00:00, 340.03it/s]100%|██████████| 76/76 [00:00<00:00, 338.32it/s]
+  Эпизод 3/10: reward = 480.43, захват: ✘, успех: ✘ (расстояние до цели = 0.440 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 42%|████▏     | 32/76 [00:00<00:00, 311.06it/s] 89%|████████▉ | 68/76 [00:00<00:00, 335.70it/s]100%|██████████| 76/76 [00:00<00:00, 332.78it/s]
+  Эпизод 4/10: reward = 448.82, захват: ✘, успех: ✘ (расстояние до цели = 0.361 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 41%|████      | 31/76 [00:00<00:00, 309.92it/s] 86%|████████▌ | 65/76 [00:00<00:00, 320.90it/s]100%|██████████| 76/76 [00:00<00:00, 325.37it/s]
+  Эпизод 5/10: reward = 447.46, захват: ✘, успех: ✘ (расстояние до цели = 0.442 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 43%|████▎     | 33/76 [00:00<00:00, 329.91it/s] 88%|████████▊ | 67/76 [00:00<00:00, 334.39it/s]100%|██████████| 76/76 [00:00<00:00, 332.46it/s]
+  Эпизод 6/10: reward = 443.53, захват: ✘, успех: ✘ (расстояние до цели = 0.307 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 37%|███▋      | 28/76 [00:00<00:00, 275.85it/s] 76%|███████▋  | 58/76 [00:00<00:00, 283.47it/s]100%|██████████| 76/76 [00:00<00:00, 288.89it/s]
+  Эпизод 7/10: reward = 398.32, захват: ✘, успех: ✘ (расстояние до цели = 0.374 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 43%|████▎     | 33/76 [00:00<00:00, 320.22it/s] 89%|████████▉ | 68/76 [00:00<00:00, 334.85it/s]100%|██████████| 76/76 [00:00<00:00, 334.60it/s]
+  Эпизод 8/10: reward = 445.57, захват: ✘, успех: ✘ (расстояние до цели = 0.418 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 45%|████▍     | 34/76 [00:00<00:00, 339.19it/s] 91%|█████████ | 69/76 [00:00<00:00, 345.46it/s]100%|██████████| 76/76 [00:00<00:00, 346.65it/s]
+  Эпизод 9/10: reward = 418.29, захват: ✘, успех: ✘ (расстояние до цели = 0.407 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 43%|████▎     | 33/76 [00:00<00:00, 325.79it/s] 89%|████████▉ | 68/76 [00:00<00:00, 337.36it/s]100%|██████████| 76/76 [00:00<00:00, 335.49it/s]
+  Эпизод 10/10: reward = 378.03, захват: ✘, успех: ✘ (расстояние до цели = 0.383 м, threshold = 0.05 м)
+  0%|          | 0/76 [00:00<?, ?it/s] 43%|████▎     | 33/76 [00:00<00:00, 326.70it/s] 89%|████████▉ | 68/76 [00:00<00:00, 333.09it/s]100%|██████████| 76/76 [00:00<00:00, 333.30it/s]
+
+Итого: захватов 0/10, success rate = 0/10, средняя награда 422.28
+
+Сохранение видео: videos/baseline.mp4 (760 кадров, 25 fps)
+Готово!
